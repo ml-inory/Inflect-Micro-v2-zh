@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/
+checkpoints*/
+*.log
+*.wav
+*.onnx
+*.onnx.data
+*.axmodel
+downloads/

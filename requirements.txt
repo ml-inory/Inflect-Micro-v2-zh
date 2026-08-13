@@ -1,0 +1,23 @@
+# 训练与推理核心依赖
+# torch/torchaudio 需按 CUDA 版本安装，例如:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
+torch>=2.4
+torchaudio>=2.4
+torchvision>=0.19   # 需与 torch 匹配（torch 2.9.1 -> torchvision 0.24.1+cu128）
+onnxruntime>=1.18
+numpy>=1.24
+soundfile>=0.12
+librosa>=0.10
+pypinyin>=0.50
+pyworld>=0.3
+scipy>=1.10
+
+# 评估（SenseVoice）
+modelscope>=1.20
+funasr>=1.1
+Levenshtein>=0.25
+
+# CosyVoice2 数据生成（可选，见 docs/TRAINING.md 的完整依赖与兼容性修复）
+# HyperPyYAML omegaconf conformer diffusers lightning x-transformers pyworld
+# gdown hydra-core networkx rich inflect wget openai-whisper jieba
+# transformers==4.51.3

@@ -1,0 +1,24 @@
+{
+  "input": "/workspace/zh_tts/acoustic_female.onnx",
+  "output_dir": "/workspace/zh_tts/out_female",
+  "output_name": "acoustic_female.axmodel",
+  "work_dir": "/workspace/zh_tts/work_female",
+  "model_type": "ONNX",
+  "target_hardware": "AX650",
+  "npu_mode": "NPU3",
+  "input_shapes": "x:1x256,x_lengths:1,noise_w:1x2x256,noise_z:1x192x2048",
+  "onnx_opt": {
+    "disable_onnx_optimization": false,
+    "enable_onnxsim": false,
+    "model_check": true
+  },
+  "quant": {
+    "input_configs": [
+      {"tensor_name": "x", "calibration_dataset": "/workspace/zh_tts/calib/x.tar.gz", "calibration_format": "Numpy", "calibration_size": 8},
+      {"tensor_name": "x_lengths", "calibration_dataset": "/workspace/zh_tts/calib/x_lengths.tar.gz", "calibration_format": "Numpy", "calibration_size": 8},
+      {"tensor_name": "noise_w", "calibration_dataset": "/workspace/zh_tts/calib/noise_w.tar.gz", "calibration_format": "Numpy", "calibration_size": 8},
+      {"tensor_name": "noise_z", "calibration_dataset": "/workspace/zh_tts/calib/noise_z.tar.gz", "calibration_format": "Numpy", "calibration_size": 8}
+    ],
+    "calibration_method": "MinMax"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "input": "/workspace/zh_tts/bigvgan_base_512.onnx",
+  "output_dir": "/workspace/zh_tts/out_voc",
+  "output_name": "bigvgan_base.axmodel",
+  "work_dir": "/workspace/zh_tts/work_voc",
+  "model_type": "ONNX",
+  "target_hardware": "AX650",
+  "npu_mode": "NPU3",
+  "input_shapes": "mel:1x100x512",
+  "onnx_opt": {
+    "disable_onnx_optimization": false,
+    "enable_onnxsim": false,
+    "model_check": true
+  },
+  "quant": {
+    "input_configs": [
+      {"tensor_name": "mel", "calibration_dataset": "/workspace/zh_tts/calib/mel.tar.gz", "calibration_format": "Numpy", "calibration_size": 8}
+    ],
+    "calibration_method": "MinMax"
+  }
+}
