@@ -140,7 +140,7 @@ def tail_stretch(mel, n_old=TAIL_STRETCH_OLD, n_new=TAIL_STRETCH_NEW):
     xo = np.linspace(0, 1, n_old)
     xn = np.linspace(0, 1, n_new)
     nt = np.stack([np.interp(xn, xo, tail[0, c]) for c in range(mel.shape[1])])
-    return np.concatenate([mel[:, :, :-n_old], nt[None]], axis=2)
+    return np.concatenate([mel[:, :, :-n_old], nt[None].astype(np.float32)], axis=2)
 
 
 def vocoder_chunked(vocoder, mel):
